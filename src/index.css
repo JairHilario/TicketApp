@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+html {
+  /* Ativa o deslize suave entre as seções */
+  scroll-behavior: smooth;
+  
+  /* Mantém a altura total */
+  height: 100%;
+}
+
+html, body {
+  @apply w-full m-0 p-0;
+  @apply overflow-x-hidden overflow-y-auto;
+  
+  /* Remove o efeito de "elástico" em dispositivos móveis */
+  overscroll-behavior-y: none;
+
+  /* Esconde a barra de rolagem (Firefox e IE/Edge antigo) */
+  scrollbar-width: none; 
+  -ms-overflow-style: none;
+}
+
+/* Esconde a barra de rolagem (Chrome, Safari e Edge moderno) */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+/* AJUSTE PARA O HEADER FIXO:
+   Como seu header tem cerca de 80px de altura, este ajuste impede que 
+   o título da seção fique "escondido" atrás do menu ao clicar nos links. */
+section[id] {
+  scroll-margin-top: 80px;
+}
